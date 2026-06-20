@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room Creator — Escape Room Lock</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="creator-page">
+
+  <header class="room-header">
+    <div class="room-title">🔐 ROOM CREATOR</div>
+    <a href="index.html" class="btn-text">← BACK</a>
+  </header>
+
+  <main class="creator-layout">
+
+    <!-- Left: room setup + codes (owned by Claude Code / creator.js) -->
+    <section class="creator-panel">
+
+      <!-- Room ID -->
+      <div class="creator-section">
+        <div class="section-title">YOUR ROOM</div>
+        <div class="room-id-box">
+          <span class="room-id-big" id="room-id-display">—</span>
+          <button class="btn-icon" id="copy-room-id">⎘ COPY CODE</button>
+        </div>
+        <div class="room-link-row">
+          <span class="room-link-text" id="room-link"></span>
+          <button class="btn-icon" id="copy-room-link">⎘ COPY LINK</button>
+        </div>
+        <p class="help-text">Share the room code or link with your players.</p>
+        <p style="margin-top:.75rem">
+          <button class="btn-secondary" id="new-room-btn"
+                  style="width:auto;padding:.4rem .9rem;font-size:.72rem;letter-spacing:.1em">
+            CREATE NEW ROOM
+          </button>
+        </p>
+      </div>
+
+      <!-- Add code form -->
+      <div class="creator-section">
+        <div class="section-title">ADD A CODE</div>
+        <form id="add-code-form">
+          <div class="field">
+            <label for="code-input">CODE (players enter this)</label>
+            <input type="text" id="code-input" placeholder="e.g. REDBIRD"
+                   autocomplete="off" required maxlength="50" spellcheck="false">
+          </div>
+
+          <div class="field">
+            <label for="reward-type">REWARD TYPE</label>
+            <select id="reward-type">
+              <option value="message">Message / Clue</option>
+              <option value="url">URL / Link</option>
+              <option value="image">Image URL</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label id="reward-value-label" for="reward-value">REWARD MESSAGE</label>
+            <input type="text" id="reward-value"
+                   placeholder="e.g. The next clue is under the desk..."
+                   required maxlength="500">
+            <span class="field-hint" id="reward-value-hint"></span>
+          </div>
+
+          <p class="field-error" id="add-code-error"></p>
+          <button type="submit" class="btn-primary">ADD CODE</button>
+        </form>
+      </div>
+
+      <!-- Active codes list -->
+      <div class="creator-section">
+        <div class="section-title">ACTIVE CODES</div>
+        <div id="code-list" class="code-list">
+          <p class="no-codes">Loading...</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Right: chat monitor (owned by Codex / chat.js) -->
+    <section class="chat-panel">
+      <div class="panel-title">ROOM CHAT (GAME MASTER)</div>
+      <div id="chat-container" class="chat-container"></div>
+    </section>
+
+  </main>
+
+  <script src="firebase.js"></script>
+  <script src="creator.js"></script>
+  <script src="chat.js"></script>
+  <script>
+    window.firebaseAPI.init().then(function () {
+      initCreator().then(function () {
+        var roomId = localStorage.getItem('er_creator_room_id');
+        if (roomId) {
+          initChat(document.getElementById('chat-container'), roomId, 'GAME MASTER', true);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

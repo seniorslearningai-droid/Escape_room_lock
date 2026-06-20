@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escape Room Lock</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-center">
+    <div class="card">
+      <div class="logo">🔐</div>
+      <h1>ESCAPE ROOM LOCK</h1>
+      <p class="subtitle">Enter your credentials to proceed</p>
+
+      <form id="join-form">
+        <div class="field">
+          <label for="room-id">ROOM CODE</label>
+          <input type="text" id="room-id" placeholder="e.g. R7K2-8PTX"
+                 autocomplete="off" required maxlength="12">
+        </div>
+        <div class="field">
+          <label for="username">YOUR NAME</label>
+          <input type="text" id="username" placeholder="Agent name"
+                 autocomplete="off" required maxlength="30">
+        </div>
+        <p class="field-error" id="join-error"></p>
+        <button type="submit" class="btn-primary">ENTER ROOM</button>
+      </form>
+
+      <div class="divider"><span>OR</span></div>
+
+      <a href="creator.html" class="btn-secondary">CREATE A ROOM</a>
+    </div>
+  </div>
+
+  <script>
+    var roomInput = document.getElementById('room-id');
+    var usernameInput = document.getElementById('username');
+    var errorEl = document.getElementById('join-error');
+
+    // Auto-uppercase room code while typing
+    roomInput.addEventListener('input', function () {
+      var pos = this.selectionStart;
+      this.value = this.value.toUpperCase();
+      this.setSelectionRange(pos, pos);
+    });
+
+    document.getElementById('join-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var roomId   = roomInput.value.trim().toUpperCase();
+      var username = usernameInput.value.trim();
+
+      if (!roomId || !username) {
+        errorEl.textContent = 'Please fill in both fields.';
+        return;
+      }
+
+      errorEl.textContent = '';
+      window.location.href =
+        'play.html?room=' + encodeURIComponent(roomId) +
+        '&name=' + encodeURIComponent(username);
+    });
+  </script>
+</body>
+</html>

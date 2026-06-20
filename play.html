@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escape Room Lock</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="play-page">
+
+  <header class="room-header">
+    <div class="room-title">🔐 ESCAPE ROOM LOCK</div>
+    <div class="room-meta">
+      <span id="header-room-id"></span> &middot; <span id="header-username"></span>
+    </div>
+  </header>
+
+  <main class="play-layout">
+
+    <!-- Lock panel (owned by Claude Code / lock.js) -->
+    <section class="lock-panel">
+      <div class="panel-title">CODE ENTRY</div>
+
+      <form id="lock-form">
+        <div class="field">
+          <label for="code-input">ENTER CODE</label>
+          <input type="text" id="code-input" placeholder="_ _ _ _ _ _"
+                 autocomplete="off" required spellcheck="false">
+        </div>
+        <button type="submit" id="lock-submit" class="btn-primary">UNLOCK</button>
+      </form>
+
+      <div id="lock-result" class="lock-result"></div>
+    </section>
+
+    <!-- Chat panel (owned by Codex / chat.js) -->
+    <section class="chat-panel">
+      <div class="panel-title">TEAM CHANNEL</div>
+      <div id="chat-container" class="chat-container"></div>
+    </section>
+
+  </main>
+
+  <script src="firebase.js"></script>
+  <script src="lock.js"></script>
+  <script src="chat.js"></script>
+  <script>
+    (function () {
+      var params   = new URLSearchParams(window.location.search);
+      var roomId   = params.get('room');
+      var username = params.get('name');
+
+      if (!roomId || !username) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      document.getElementById('header-room-id').textContent  = 'ROOM: ' + roomId;
+      document.getElementById('header-username').textContent = username;
+      document.title = 'Room ' + roomId + ' — Escape Lock';
+
+      // Auto-uppercase code as user types
+      document.getElementById('code-input').addEventListener('input', function () {
+        var pos = this.selectionStart;
+        this.value = this.value.toUpperCase();
+        this.setSelectionRange(pos, pos);
+      });
+
+      window.firebaseAPI.init().then(function () {
+        initLock(roomId);
+        initChat(document.getElementById('chat-container'), roomId, username, false);
+      });
+    })();
+  </script>
+</body>
+</html>
