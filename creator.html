@@ -5,12 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Room Creator — Escape Room Lock</title>
   <link rel="stylesheet" href="style.css">
+  <script src="fullscreen.js" defer></script>
 </head>
 <body class="creator-page">
 
   <header class="room-header">
     <div class="room-title">🔐 ROOM CREATOR</div>
-    <a href="index.html" class="btn-text">← BACK</a>
+    <div class="room-header-right">
+      <button type="button" class="btn-icon" id="fullscreen-btn" hidden>⛶ FULLSCREEN</button>
+      <a href="index.html" class="btn-text">← BACK</a>
+    </div>
   </header>
 
   <main class="creator-layout">
@@ -30,9 +34,8 @@
           <button class="btn-icon" id="copy-room-link">⎘ COPY LINK</button>
         </div>
         <p class="help-text">Share the room code or link with your players.</p>
-        <p style="margin-top:.75rem">
-          <button class="btn-secondary" id="new-room-btn"
-                  style="width:auto;padding:.4rem .9rem;font-size:.72rem;letter-spacing:.1em">
+        <p class="room-actions">
+          <button type="button" class="btn-secondary btn-inline" id="new-room-btn">
             CREATE NEW ROOM
           </button>
         </p>
